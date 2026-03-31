@@ -1,0 +1,237 @@
+/* ========================================
+   多主题系统 - ID防火墙增强版
+======================================== */
+
+/* 默认浅色主题 */
+:root {
+    --primary: #4361ee;
+    --primary-dark: #3a56d4;
+    --secondary: #7209b7;
+    --success: #4cc9f0;
+    --warning: #f72585;
+    --danger: #e63946;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --text: #333;
+    --text-secondary: #6c757d;
+    --border: #dee2e6;
+    --bg-light: #f1faee;
+    --bg-dark: #1d3557;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --body-bg: #e9ecef;
+    --surface: #ffffff;
+}
+
+/* 深色主题 */
+:root[data-theme="dark"] {
+    --primary: #bb86fc;
+    --primary-dark: #9965f4;
+    --secondary: #03dac6;
+    --success: #00c896;
+    --warning: #ff6b35;
+    --danger: #cf6679;
+    --light: #2d2d30;
+    --dark: #f5f5f5;
+    --text: #ffffff;
+    --text-secondary: #adb5bd;
+    --border: #404040;
+    --bg-light: #2d2d30;
+    --bg-dark: #1a1a1a;
+    --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --body-bg: #121212;
+    --surface: #1e1e1e;
+}
+
+/* 赛博朋克主题 */
+:root[data-theme="cyberpunk"] {
+    --primary: #00ff88;
+    --primary-dark: #00cc6a;
+    --secondary: #ff0080;
+    --success: #00ffff;
+    --warning: #ffff00;
+    --danger: #ff0040;
+    --light: #0a0a0a;
+    --dark: #00ff88;
+    --text: #00ff88;
+    --text-secondary: #888888;
+    --border: #333333;
+    --bg-light: #111111;
+    --bg-dark: #000000;
+    --card-shadow: 0 4px 6px rgba(0, 255, 136, 0.2);
+    --body-bg: #000000;
+    --surface: #0a0a0a;
+}
+
+/* 专业商务主题 */
+:root[data-theme="professional"] {
+    --primary: #2c5aa0;
+    --primary-dark: #1e3f73;
+    --secondary: #5a6c7d;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #dc3545;
+    --light: #f8f9fa;
+    --dark: #2c3e50;
+    --text: #2c3e50;
+    --text-secondary: #6c757d;
+    --border: #d1d5db;
+    --bg-light: #f5f6fa;
+    --bg-dark: #34495e;
+    --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --body-bg: #ffffff;
+    --surface: #ffffff;
+}
+
+/* 主题切换动画 */
+* {
+    transition: background-color 0.3s ease, 
+                color 0.3s ease, 
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* 主题切换器样式 */
+.theme-selector {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    z-index: 1001;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+    min-width: 200px;
+}
+
+.theme-selector h4 {
+    margin: 0 0 15px 0;
+    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.theme-options {
+    display: grid;
+    gap: 8px;
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.theme-option:hover {
+    background: var(--bg-light);
+    border-color: var(--primary);
+}
+
+.theme-option.active {
+    background: var(--primary);
+    color: white;
+}
+
+.theme-preview {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-preview.light {
+    background: linear-gradient(45deg, #4361ee, #f1faee);
+}
+
+.theme-preview.dark {
+    background: linear-gradient(45deg, #bb86fc, #121212);
+}
+
+.theme-preview.cyberpunk {
+    background: linear-gradient(45deg, #00ff88, #ff0080);
+}
+
+.theme-preview.professional {
+    background: linear-gradient(45deg, #2c5aa0, #f5f6fa);
+}
+
+.theme-name {
+    font-weight: 500;
+    flex: 1;
+}
+
+/* 主题切换按钮 */
+.theme-toggle-btn {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    z-index: 1002;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.theme-toggle-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* 特殊主题专属效果 */
+:root[data-theme="cyberpunk"] .upload-area {
+    border: 2px dashed var(--primary);
+    background: linear-gradient(135deg, 
+        rgba(0, 255, 136, 0.05), 
+        rgba(255, 0, 128, 0.05));
+}
+
+:root[data-theme="cyberpunk"] .btn {
+    text-shadow: 0 0 10px currentColor;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+:root[data-theme="cyberpunk"] .btn:hover {
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+}
+
+/* 深色主题特殊样式 */
+:root[data-theme="dark"] .image-modal {
+    background-color: rgba(0, 0, 0, 0.95);
+}
+
+:root[data-theme="dark"] .upload-area {
+    background: linear-gradient(135deg, var(--bg-light), var(--surface));
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .theme-selector {
+        right: 10px;
+        top: 50px;
+        min-width: 180px;
+    }
+    
+    .theme-toggle-btn {
+        right: 10px;
+        top: 50px;
+        width: 45px;
+        height: 45px;
+    }
+}

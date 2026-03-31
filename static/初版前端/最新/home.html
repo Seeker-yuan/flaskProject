@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ID防火墙-首页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义样式 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            apple: {
+              primary: '#0071e3',
+              secondary: '#f5f5f7',
+              accent: '#ffcc00',
+              dark: '#1d1d1f',
+              light: '#f9f9f9'
+            },
+            wechat: '#07C160',
+            qq: '#12B7F5'
+          },
+          fontFamily: {
+            sf: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .text-glow {
+        text-shadow: 0 0 8px rgba(0, 113, 227, 0.5);
+      }
+      .input-focus {
+        @apply focus:border-apple-primary focus:ring-2 focus:ring-apple-primary/20 focus:outline-none transition-all duration-300;
+      }
+      .btn-apple {
+        @apply bg-apple-primary text-white font-semibold py-3 px-8 rounded-full shadow-lg shadow-apple-primary/20 hover:shadow-xl hover:shadow-apple-primary/30 hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center;
+      }
+      .btn-apple-outline {
+        @apply border-2 border-apple-primary text-apple-primary font-semibold py-3 px-8 rounded-full hover:bg-apple-primary/5 transition-all duration-300 flex items-center justify-center;
+      }
+      .bg-blur {
+        backdrop-filter: blur(8px);
+      }
+      .avatar-blur {
+        filter: blur(2px);
+      }
+      .modal-fade-in {
+        animation: modalFadeIn 0.3s ease-out;
+      }
+      @keyframes modalFadeIn {
+        from { opacity: 0; transform: scale(0.9); }
+        to { opacity: 1; transform: scale(1); }
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sf bg-apple-light min-h-screen flex items-center justify-center overflow-hidden relative">
+  <!-- 背景装饰元素 -->
+  <div class="absolute inset-0 z-0">
+    <div class="absolute top-0 left-0 w-full h-full bg-[url('./images/background1.jpg')] bg-cover bg-center opacity-20"></div>
+    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-apple-light/80 to-apple-light"></div>
+    
+    <!-- 装饰圆圈 -->
+    <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-apple-primary/5 blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-apple-accent/5 blur-3xl"></div>
+  </div>
+
+  <!-- 顶部导航栏 -->
+  <header class="absolute top-0 left-0 w-full z-10 px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+      <div class="flex items-center space-x-8">
+        <a href="#" class="text-2xl font-bold text-apple-dark">ID<span class="text-apple-primary">防火墙</span></a>
+        <nav class="hidden md:flex space-x-6">
+          <a href="#" class="text-apple-dark hover:text-apple-primary transition-colors">首页</a>
+          <a href="#" class="text-apple-dark hover:text-apple-primary transition-colors">功能</a>
+          <a href="/usage-guide" class="text-apple-dark hover:text-apple-primary transition-colors">使用说明</a>
+          <a href="#" class="text-apple-dark hover:text-apple-primary transition-colors">支持</a>
+        </nav>
+      </div>
+      <div class="flex items-center space-x-4">
+        <button id="loginBtn" class="hidden md:inline-block text-apple-dark hover:text-apple-primary transition-colors">登录</button>
+        <button id="registerBtn" class="btn-apple-outline text-sm">
+          <i class="fa fa-user mr-2"></i>创建账户
+        </button>
+        <button class="md:hidden text-apple-dark">
+          <i class="fa fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="relative z-10 w-full max-w-3xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <!-- 左侧内容 - 欢迎信息 -->
+      <div class="order-2 lg:order-1 text-center lg:text-left">
+        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-apple-dark leading-tight mb-4">
+          保护您的<span class="text-apple-primary">数字身份</span>
+        </h1>
+        <p class="text-[clamp(1rem,2vw,1.25rem)] text-gray-600 mb-8 max-w-lg mx-auto lg:mx-0">
+          ID防火墙为您提供全方位的身份保护，让您在数字世界中安全无忧地浏览和交易。
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+          <button id="startBtn" class="btn-apple w-full sm:w-auto">
+            <i class="fa fa-rocket mr-2"></i>开始使用
+          </button>
+          <button id="watchDemoBtn" class="btn-apple-outline w-full sm:w-auto">
+            <i class="fa fa-play-circle mr-2"></i>观看演示
+          </button>
+        </div>
+        <div class="mt-12 flex items-center justify-center lg:justify-start space-x-6">
+          <div class="flex -space-x-2">
+            <img src="./images/user1.jpg" alt="用户" class="w-10 h-10 rounded-full border-2 border-white avatar-blur">
+            <img src="./images/user2.jpg" alt="用户" class="w-10 h-10 rounded-full border-2 border-white avatar-blur">
+            <img src="./images/user3.jpg" alt="用户" class="w-10 h-10 rounded-full border-2 border-white avatar-blur">
+            <div class="w-10 h-10 rounded-full bg-apple-primary/10 border-2 border-white flex items-center justify-center text-xs font-medium text-apple-primary">
+              100+
+            </div>
+          </div>
+          <p class="text-sm text-gray-500">信任我们的用户</p>
+        </div>
+      </div>
+      
+      <!-- 右侧内容 - 登录表单和相册视窗 -->
+      <div class="order-1 lg:order-2">
+        <!-- 相册视窗 -->
+        <div id="galleryContainer" class="bg-white/80 bg-blur rounded-2xl p-6 shadow-xl shadow-gray-100/50">
+          <div class="relative h-80 overflow-hidden rounded-xl">
+            <div id="gallerySlider" class="flex transition-transform duration-500 h-full">
+              <img src="./images/eme1.png" alt="ID防火墙功能展示" class="w-full h-full object-cover">
+              <img src="./images/eme2.png" alt="数据安全保护" class="w-full h-full object-cover">
+              <img src="./images/eme3.png" alt="隐私防护" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+              <button class="gallery-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-colors" data-index="0"></button>
+              <button class="gallery-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-colors" data-index="1"></button>
+              <button class="gallery-dot w-2 h-2 rounded-full bg-white/50 hover:bg-white transition-colors" data-index="2"></button>
+            </div>
+            <button id="prevSlide" class="absolute top-1/2 left-4 transform -translate-y-1/2 w-8 h-8 rounded-full bg-black/30 text-white flex items-center justify-center hover:bg-black/50 transition-colors">
+              <i class="fa fa-chevron-left"></i>
+            </button>
+            <button id="nextSlide" class="absolute top-1/2 right-4 transform -translate-y-1/2 w-8 h-8 rounded-full bg-black/30 text-white flex items-center justify-center hover:bg-black/50 transition-colors">
+              <i class="fa fa-chevron-right"></i>
+            </button>
+          </div>
+          <div class="mt-4 text-center">
+            <h3 class="text-lg font-semibold text-apple-dark">ID防火墙的安全保障</h3>
+            <p class="text-sm text-gray-500 mt-1">全方位保护您的数字身份安全</p>
+          </div>
+        </div>
+        
+        <!-- 登录表单 (默认隐藏) -->
+        <div id="loginContainer" class="bg-white/80 bg-blur rounded-2xl p-8 shadow-xl shadow-gray-100/50 hidden">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-apple-dark mb-1">欢迎回来</h2>
+              <p class="text-gray-500">登录到您的ID防火墙账户</p>
+            </div>
+            <button id="closeLogin" class="text-gray-400 hover:text-gray-600">
+              <i class="fa fa-times text-xl"></i>
+            </button>
+          </div>
+          
+          <form id="loginForm" class="space-y-6">
+            <div>
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-1">电子邮箱</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                  <i class="fa fa-envelope text-gray-400"></i>
+                </div>
+                <input type="email" id="email" name="email" class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus" placeholder="your@email.com" required>
+              </div>
+            </div>
+            
+            <div>
+              <label for="password" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                  <i class="fa fa-lock text-gray-400"></i>
+                </div>
+                <input type="password" id="password" name="password" class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg input-focus" placeholder="••••••••" required>
+                <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600">
+                  <i class="fa fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <input id="remember" name="remember" type="checkbox" class="h-4 w-4 text-apple-primary focus:ring-apple-primary border-gray-300 rounded">
+                <label for="remember" class="ml-2 block text-sm text-gray-700">记住我</label>
+              </div>
+              <a href="#" class="text-sm text-apple-primary hover:underline">忘记密码?</a>
+            </div>
+            
+            <button type="submit" class="btn-apple w-full">
+              <i class="fa fa-sign-in mr-2"></i>登录
+            </button>
+          </form>
+          
+          <div class="mt-6 text-center">
+            <p class="text-sm text-gray-500">
+              还没有账户? <a href="#" class="font-medium text-apple-primary hover:underline">立即创建</a>
+            </p>
+          </div>
+          
+          <div class="mt-8 pt-6 border-t border-gray-200">
+            <p class="text-center text-sm text-gray-500 mb-4">或者使用以下方式登录</p>
+            <div class="flex justify-center space-x-4">
+              <button class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-colors">
+                <i class="fa fa-weixin text-2xl text-wechat"></i>
+              </button>
+              <button class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-colors">
+                <i class="fa fa-qq text-2xl text-qq"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 注册表单 (默认隐藏) -->
+        <div id="registerContainer" class="bg-white/80 bg-blur rounded-2xl p-8 shadow-xl shadow-gray-100/50 hidden">
+          <div class="flex justify-between items-center mb-6">
+            <div>
+              <h2 class="text-2xl font-bold text-apple-dark mb-1">创建账户</h2>
+              <p class="text-gray-500">注册您的ID防火墙账户</p>
+            </div>
+            <button id="closeRegister" class="text-gray-400 hover:text-gray-600">
+              <i class="fa fa-times text-xl"></i>
+            </button>
+          </div>
+          
+          <form id="registerForm" class="space-y-6">
+            <div>
+              <label for="register-username" class="block text-sm font-medium text-gray-700 mb-1">用户名</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                  <i class="fa fa-user text-gray-400"></i>
+                </div>
+                <input type="text" id="register-username" name="username" class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus" placeholder="请输入用户名" required>
+              </div>
+            </div>
+            
+            <div>
+              <label for="register-email" class="block text-sm font-medium text-gray-700 mb-1">电子邮箱</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                  <i class="fa fa-envelope text-gray-400"></i>
+                </div>
+                <input type="email" id="register-email" name="email" class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus" placeholder="your@email.com" required>
+              </div>
+            </div>
+            
+            <div>
+              <label for="register-password" class="block text-sm font-medium text-gray-700 mb-1">密码</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                  <i class="fa fa-lock text-gray-400"></i>
+                </div>
+                <input type="password" id="register-password" name="password" class="block w-full pl-10 pr-10 py-3 border border-gray-300 rounded-lg input-focus" placeholder="至少8位密码" required>
+                <button type="button" id="toggleRegisterPassword" class="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400 hover:text-gray-600">
+                  <i class="fa fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div>
+              <label for="confirm-password" class="block text-sm font-medium text-gray-700 mb-1">确认密码</label>
+              <div class="relative">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                  <i class="fa fa-lock text-gray-400"></i>
+                </div>
+                <input type="password" id="confirm-password" name="confirmPassword" class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-lg input-focus" placeholder="请再次输入密码" required>
+              </div>
+            </div>
+            
+            <div class="flex items-center">
+              <input id="agree-terms" name="agreeTerms" type="checkbox" class="h-4 w-4 text-apple-primary focus:ring-apple-primary border-gray-300 rounded" required>
+              <label for="agree-terms" class="ml-2 block text-sm text-gray-700">我同意 <a href="#" class="text-apple-primary hover:underline">服务条款</a> 和 <a href="#" class="text-apple-primary hover:underline">隐私政策</a></label>
+            </div>
+            
+            <button type="submit" class="btn-apple w-full">
+              <i class="fa fa-user-plus mr-2"></i>创建账户
+            </button>
+          </form>
+          
+          <div class="mt-6 text-center">
+            <p class="text-sm text-gray-500">
+              已有账户? <a href="#" id="switchToLogin" class="font-medium text-apple-primary hover:underline">立即登录</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 视频播放模态框 -->
+  <div id="videoModal" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
+    <div class="relative bg-white rounded-2xl overflow-hidden max-w-4xl w-full max-h-[90vh] modal-fade-in">
+      <!-- 模态框头部 -->
+      <div class="flex items-center justify-between p-4 bg-apple-secondary border-b">
+        <h3 class="text-xl font-semibold text-apple-dark">ID防火墙介绍</h3>
+        <button id="closeVideoModal" class="text-gray-500 hover:text-gray-700 transition-colors">
+          <i class="fa fa-times text-xl"></i>
+        </button>
+      </div>
+      
+      <!-- 视频播放区域 -->
+      <div class="relative bg-black">
+        <video id="demoVideo" class="w-full h-auto max-h-[70vh]" controls preload="metadata">
+          <source src="/video/demo-video.mp4" type="video/mp4">
+          <source src="/video/视频简介.mp4" type="video/mp4">
+          <source src="/static/初版前端/最新/demo-video.mp4" type="video/mp4">
+          您的浏览器不支持视频播放功能。
+        </video>
+      </div>
+      
+      <!-- 视频信息 -->
+      <div class="p-4 bg-white">
+        <p class="text-gray-600 text-sm mb-3">
+          <i class="fa fa-info-circle mr-2 text-apple-primary"></i>
+          了解ID防火墙如何保护您的数字身份安全
+        </p>
+        <div class="flex items-center justify-center">
+          <a href="/video/demo-video.mp4" download="ID防火墙介绍视频.mp4" class="text-apple-primary hover:text-apple-dark text-sm flex items-center transition-colors">
+            <i class="fa fa-download mr-2"></i>
+            如果无法播放，点击这里下载视频
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 页脚 -->
+  <footer class="absolute bottom-0 left-0 w-full z-10 py-6 px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+    <p>© 2025 ID防火墙. 保留所有权利.</p>
+    <div class="mt-2 flex justify-center space-x-6">
+      <a href="#" class="hover:text-apple-primary transition-colors">隐私政策</a>
+      <a href="#" class="hover:text-apple-primary transition-colors">服务条款</a>
+      <a href="#" class="hover:text-apple-primary transition-colors">联系我们</a>
+    </div>
+  </footer>
+
+  <script>
+    // 相册轮播功能
+    const slider = document.getElementById('gallerySlider');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    const dots = document.querySelectorAll('.gallery-dot');
+    let currentIndex = 0;
+    const slideCount = slider.children.length;
+    
+    function updateSlider() {
+      slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, index) => {
+        if (index === currentIndex) {
+          dot.classList.add('bg-white');
+          dot.classList.remove('bg-white/50');
+        } else {
+          dot.classList.remove('bg-white');
+          dot.classList.add('bg-white/50');
+        }
+      });
+    }
+    
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+      updateSlider();
+    });
+    
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % slideCount;
+      updateSlider();
+    });
+    
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentIndex = index;
+        updateSlider();
+      });
+    });
+    
+    // 自动轮播
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % slideCount;
+      updateSlider();
+    }, 5000);
+    
+    // 密码显示/隐藏切换
+    const togglePassword = document.getElementById('togglePassword');
+    const password = document.getElementById('password');
+    
+    togglePassword.addEventListener('click', function() {
+      const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+      password.setAttribute('type', type);
+      
+      // 切换图标
+      this.querySelector('i').classList.toggle('fa-eye-slash');
+      this.querySelector('i').classList.toggle('fa-eye');
+    });
+    
+    // 登录表单和相册视窗切换
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const startBtn = document.getElementById('startBtn');
+    const watchDemoBtn = document.getElementById('watchDemoBtn');
+    const closeLogin = document.getElementById('closeLogin');
+    const closeRegister = document.getElementById('closeRegister');
+    const switchToLogin = document.getElementById('switchToLogin');
+    const galleryContainer = document.getElementById('galleryContainer');
+    const loginContainer = document.getElementById('loginContainer');
+    const registerContainer = document.getElementById('registerContainer');
+    
+    // 视频模态框相关元素
+    const videoModal = document.getElementById('videoModal');
+    const closeVideoModal = document.getElementById('closeVideoModal');
+    const demoVideo = document.getElementById('demoVideo');
+    
+    function showVideoModal() {
+      videoModal.classList.remove('hidden');
+      // 防止背景滚动
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function hideVideoModal() {
+      videoModal.classList.add('hidden');
+      // 恢复背景滚动
+      document.body.style.overflow = 'auto';
+      // 暂停视频播放并重置
+      if (demoVideo) {
+        demoVideo.pause();
+        demoVideo.currentTime = 0;
+      }
+    }
+    
+    function showLoginForm() {
+      galleryContainer.classList.add('hidden');
+      loginContainer.classList.remove('hidden');
+      registerContainer.classList.add('hidden');
+      loginContainer.classList.add('animate-fade-in');
+    }
+    
+    function showRegisterForm() {
+      galleryContainer.classList.add('hidden');
+      loginContainer.classList.add('hidden');
+      registerContainer.classList.remove('hidden');
+      registerContainer.classList.add('animate-fade-in');
+    }
+    
+    function hideAllForms() {
+      loginContainer.classList.add('hidden');
+      registerContainer.classList.add('hidden');
+      galleryContainer.classList.remove('hidden');
+    }
+    
+    loginBtn.addEventListener('click', showLoginForm);
+    registerBtn.addEventListener('click', showRegisterForm);
+    startBtn.addEventListener('click', showLoginForm);
+    watchDemoBtn.addEventListener('click', showVideoModal);
+    closeLogin.addEventListener('click', hideAllForms);
+    closeRegister.addEventListener('click', hideAllForms);
+    closeVideoModal.addEventListener('click', hideVideoModal);
+    switchToLogin.addEventListener('click', function(e) {
+      e.preventDefault();
+      showLoginForm();
+    });
+    
+    // 点击视频模态框背景关闭模态框
+    videoModal.addEventListener('click', function(e) {
+      if (e.target === videoModal) {
+        hideVideoModal();
+      }
+    });
+    
+    // ESC键关闭视频模态框
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+        hideVideoModal();
+      }
+    });
+    
+    // 注册表单密码显示/隐藏切换
+    const toggleRegisterPassword = document.getElementById('toggleRegisterPassword');
+    const registerPassword = document.getElementById('register-password');
+    
+    toggleRegisterPassword.addEventListener('click', function() {
+      const type = registerPassword.getAttribute('type') === 'password' ? 'text' : 'password';
+      registerPassword.setAttribute('type', type);
+      
+      // 切换图标
+      this.querySelector('i').classList.toggle('fa-eye-slash');
+      this.querySelector('i').classList.toggle('fa-eye');
+    });
+    
+    // 登录表单提交
+    const loginForm = document.getElementById('loginForm');
+    
+    loginForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const email = this.querySelector('#email').value;
+      const password = this.querySelector('#password').value;
+      
+      // 显示加载状态
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>正在登录...';
+      
+      try {
+        // 调用后端登录API
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: email,
+            password: password
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+          alert('登录成功! 正在跳转到主界面...');
+          // 跳转到主界面
+          window.location.href = '/main';
+        } else {
+          alert('登录失败: ' + result.message);
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }
+      } catch (error) {
+        console.error('登录过程中发生错误:', error);
+        alert('登录失败: 网络错误');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+    
+    // 注册表单提交
+    const registerForm = document.getElementById('registerForm');
+    
+    registerForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const username = this.querySelector('#register-username').value;
+      const email = this.querySelector('#register-email').value;
+      const password = this.querySelector('#register-password').value;
+      const confirmPassword = this.querySelector('#confirm-password').value;
+      
+      // 验证密码匹配
+      if (password !== confirmPassword) {
+        alert('密码和确认密码不匹配');
+        return;
+      }
+      
+      // 显示加载状态
+      const submitBtn = this.querySelector('button[type="submit"]');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>正在注册...';
+      
+      try {
+        // 调用后端注册API
+        const response = await fetch('/api/auth/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            username: username,
+            email: email,
+            password: password
+          })
+        });
+        
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+          alert('注册成功! 请登录您的账户');
+          // 切换到登录表单
+          showLoginForm();
+          // 预填写邮箱
+          document.getElementById('email').value = email;
+        } else {
+          alert('注册失败: ' + result.message);
+          submitBtn.innerHTML = originalText;
+          submitBtn.disabled = false;
+        }
+      } catch (error) {
+        console.error('注册过程中发生错误:', error);
+        alert('注册失败: 网络错误');
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+    });
+    
+    // 滚动时导航栏效果
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 10) {
+        header.classList.add('bg-white/90', 'bg-blur', 'shadow-md');
+      } else {
+        header.classList.remove('bg-white/90', 'bg-blur', 'shadow-md');
+      }
+    });
+  </script>
+</body>
+</html>

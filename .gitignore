@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+results/
+uploads/
+users.db
+backup_*/
+.idea/
+static/初版前端/最新/demo-video.mp4

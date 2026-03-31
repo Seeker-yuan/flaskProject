@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID防火墙 - 使用说明</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #4cc9f0;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --danger: #e63946;
+            --dark: #2d3748;
+            --text: #4a5568;
+            --text-secondary: #718096;
+            --border: #e2e8f0;
+            --bg-light: #f7fafc;
+            --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .content-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 20px;
+            overflow: hidden;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .step-card {
+            background: var(--bg-light);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(67, 97, 238, 0.15);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(67, 97, 238, 0.15);
+        }
+        
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .navigation-bar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .warning-box {
+            background: rgba(247, 37, 133, 0.1);
+            border: 2px solid rgba(247, 37, 133, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .tip-box {
+            background: rgba(76, 201, 240, 0.1);
+            border: 2px solid rgba(76, 201, 240, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navigation-bar">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <h1 style="font-size: 1.5rem; font-weight: bold; color: var(--dark);">
+                ID<span style="color: var(--primary);">防火墙</span>
+            </h1>
+            <span style="color: var(--text-secondary);">使用说明</span>
+        </div>
+        <div style="display: flex; gap: 15px;">
+            <a href="/" class="btn-primary">
+                <i class="fas fa-home"></i> 返回首页
+            </a>
+            <a href="/main" class="btn-primary">
+                <i class="fas fa-arrow-left"></i> 返回主页面
+            </a>
+        </div>
+    </nav>
+
+    <div class="content-container">
+        <!-- 头部区域 -->
+        <div class="header-section">
+            <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 15px;">
+                <i class="fas fa-shield-alt"></i> ID防火墙使用说明
+            </h1>
+            <p style="font-size: 1.1rem; opacity: 0.9;">
+                专业的人脸隐私保护工具，保护您的身份信息安全
+            </p>
+        </div>
+
+        <!-- 主要内容 -->
+        <div style="padding: 40px;">
+            
+            <!-- 系统概述 -->
+            <section style="margin-bottom: 40px;">
+                <h2 style="font-size: 1.8rem; font-weight: bold; color: var(--dark); margin-bottom: 20px;">
+                    <i class="fas fa-info-circle" style="color: var(--primary);"></i> 系统概述
+                </h2>
+                <p style="color: var(--text); line-height: 1.6; font-size: 1.1rem;">
+                    ID防火墙是一个先进的人脸隐私保护系统，通过添加对抗性噪声来保护您的人脸图像不被AI识别系统恶意识别，
+                    同时保持图像对人眼的视觉质量。系统支持多种AI模型测试，确保保护效果的可靠性。
+                </p>
+            </section>
+
+            <!-- 核心功能 -->
+            <section style="margin-bottom: 40px;">
+                <h2 style="font-size: 1.8rem; font-weight: bold; color: var(--dark); margin-bottom: 20px;">
+                    <i class="fas fa-cogs" style="color: var(--primary);"></i> 核心功能
+                </h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="icon-circle">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">智能加噪处理</h3>
+                        <p style="color: var(--text); line-height: 1.5;">
+                            支持单张和批量图片处理，可调节加噪强度（4-32/255），在保护隐私的同时确保图像质量。
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-circle">
+                            <i class="fas fa-vial"></i>
+                        </div>
+                        <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">多模型测试</h3>
+                        <p style="color: var(--text); line-height: 1.5;">
+                            支持ArcFace、FaceNet、VGG-Face等主流人脸识别模型测试，确保保护效果的全面性。
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-circle">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">AI定制化</h3>
+                        <p style="color: var(--text); line-height: 1.5;">
+                            集成PhotoMaker、BLIP、IP-Adapter等先进AI模型，提供个性化图像生成和分析功能。
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 使用步骤 -->
+            <section style="margin-bottom: 40px;">
+                <h2 style="font-size: 1.8rem; font-weight: bold; color: var(--dark); margin-bottom: 20px;">
+                    <i class="fas fa-list-ol" style="color: var(--primary);"></i> 详细使用步骤
+                </h2>
+
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">
+                        <i class="fas fa-upload"></i> 上传图片
+                    </h3>
+                    <p style="color: var(--text); line-height: 1.5;">
+                        在"图片加噪处理"页面，点击上传区域或直接拖拽图片文件。支持JPG、PNG、GIF、BMP、WEBP格式，最大16MB。
+                    </p>
+                    <ul style="margin-top: 10px; color: var(--text-secondary); padding-left: 20px;">
+                        <li>• 单张处理：适合快速测试和个人使用</li>
+                        <li>• 批量处理：支持同时处理多张图片</li>
+                        <li>• 实时预览：上传后可立即预览原图效果</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">
+                        <i class="fas fa-sliders-h"></i> 调节加噪强度
+                    </h3>
+                    <p style="color: var(--text); line-height: 1.5;">
+                        根据需要选择合适的加噪强度。强度越高保护效果越好，但可能影响图像质量。
+                    </p>
+                    <ul style="margin-top: 10px; color: var(--text-secondary); padding-left: 20px;">
+                        <li>• <strong>4/255</strong>：轻度保护，几乎不影响视觉质量</li>
+                        <li>• <strong>8/255</strong>：推荐设置，平衡保护效果和质量</li>
+                        <li>• <strong>16/255</strong>：强保护，适用于高敏感场景</li>
+                        <li>• <strong>32/255</strong>：最强保护，可能有轻微视觉影响</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">
+                        <i class="fas fa-magic"></i> 执行加噪处理
+                    </h3>
+                    <p style="color: var(--text); line-height: 1.5;">
+                        点击"开始加噪处理"按钮，系统将自动为您的图片添加对抗性噪声。处理时间通常为30-60秒。
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">
+                        <i class="fas fa-vial"></i> 隐私测试验证
+                    </h3>
+                    <p style="color: var(--text); line-height: 1.5;">
+                        在"攻击测试"页面选择处理过的图片，选择测试模型进行隐私保护效果验证。
+                    </p>
+                    <ul style="margin-top: 10px; color: var(--text-secondary); padding-left: 20px;">
+                        <li>• <strong>ArcFace</strong>：专业人脸识别模型</li>
+                        <li>• <strong>FaceNet</strong>：深度学习人脸识别</li>
+                        <li>• <strong>VGG-Face</strong>：经典人脸识别算法</li>
+                    </ul>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">
+                        <i class="fas fa-chart-bar"></i> 分析测试结果
+                    </h3>
+                    <p style="color: var(--text); line-height: 1.5;">
+                        查看详细的测试分析报告，了解保护效果的量化指标和各模型的表现差异。
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h3 style="font-weight: bold; color: var(--dark); margin-bottom: 10px;">
+                        <i class="fas fa-download"></i> 导出保护图片
+                    </h3>
+                    <p style="color: var(--text); line-height: 1.5;">
+                        在"图片导出"页面选择需要导出的图片，系统会自动下载原图和加噪图片到您的设备。
+                    </p>
+                </div>
+            </section>
+
+            <!-- 注意事项 -->
+            <section style="margin-bottom: 40px;">
+                <h2 style="font-size: 1.8rem; font-weight: bold; color: var(--dark); margin-bottom: 20px;">
+                    <i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i> 重要提示
+                </h2>
+                
+                <div class="warning-box">
+                    <h4 style="font-weight: bold; color: var(--warning); margin-bottom: 10px;">
+                        <i class="fas fa-exclamation-triangle"></i> 隐私保护说明
+                    </h4>
+                    <ul style="color: var(--text); line-height: 1.5; padding-left: 20px;">
+                        <li>• 上传的图片仅用于加噪处理，不会被存储或用于其他用途</li>
+                        <li>• 处理完成后，服务器端的图片文件会在24小时内自动删除</li>
+                        <li>• 建议在公共网络环境下谨慎使用，确保网络连接安全</li>
+                        <li>• 对于极其敏感的图片，建议使用本地化部署版本</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h4 style="font-weight: bold; color: var(--success); margin-bottom: 10px;">
+                        <i class="fas fa-lightbulb"></i> 使用技巧
+                    </h4>
+                    <ul style="color: var(--text); line-height: 1.5; padding-left: 20px;">
+                        <li>• 推荐使用Chrome、Firefox、Safari等现代浏览器以获得最佳体验</li>
+                        <li>• 图片分辨率建议在512x512到2048x2048之间，过小或过大可能影响效果</li>
+                        <li>• 人脸清晰度越高，保护效果越好</li>
+                        <li>• 可以在图片导出页面统一管理和下载处理后的图片</li>
+                        <li>• 支持快捷键操作：Ctrl+U快速上传，Esc关闭弹窗</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 技术规格 -->
+            <section style="margin-bottom: 40px;">
+                <h2 style="font-size: 1.8rem; font-weight: bold; color: var(--dark); margin-bottom: 20px;">
+                    <i class="fas fa-cog" style="color: var(--primary);"></i> 技术规格
+                </h2>
+                <div style="background: var(--bg-light); border-radius: 12px; padding: 25px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <div>
+                            <h4 style="font-weight: bold; color: var(--dark); margin-bottom: 8px;">支持格式</h4>
+                            <p style="color: var(--text-secondary);">JPG, PNG, GIF, BMP, WEBP</p>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: bold; color: var(--dark); margin-bottom: 8px;">文件大小</h4>
+                            <p style="color: var(--text-secondary);">最大 16MB</p>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: bold; color: var(--dark); margin-bottom: 8px;">处理时间</h4>
+                            <p style="color: var(--text-secondary);">30-60秒 (单张图片)</p>
+                        </div>
+                        <div>
+                            <h4 style="font-weight: bold; color: var(--dark); margin-bottom: 8px;">浏览器要求</h4>
+                            <p style="color: var(--text-secondary);">Chrome 90+, Firefox 88+, Safari 14+</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 常见问题 -->
+            <section style="margin-bottom: 40px;">
+                <h2 style="font-size: 1.8rem; font-weight: bold; color: var(--dark); margin-bottom: 20px;">
+                    <i class="fas fa-question-circle" style="color: var(--primary);"></i> 常见问题
+                </h2>
+                
+                <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+                    <details style="border-bottom: 1px solid var(--border);">
+                        <summary style="padding: 20px; background: var(--bg-light); cursor: pointer; font-weight: bold; color: var(--dark);">
+                            为什么需要隐私保护？
+                        </summary>
+                        <div style="padding: 20px; color: var(--text); line-height: 1.6;">
+                            随着人脸识别技术的普及，个人隐私面临严重威胁。恶意攻击者可能利用您的照片进行身份冒用、欺诈等违法活动。ID防火墙通过添加对抗性噪声，让AI系统无法正确识别您的身份，同时保持图片对人眼的正常观感。
+                        </div>
+                    </details>
+                    <details style="border-bottom: 1px solid var(--border);">
+                        <summary style="padding: 20px; background: var(--bg-light); cursor: pointer; font-weight: bold; color: var(--dark);">
+                            处理后的图片质量会受影响吗？
+                        </summary>
+                        <div style="padding: 20px; color: var(--text); line-height: 1.6;">
+                            我们的算法经过精心优化，在推荐的8/255强度下，加噪后的图片与原图在视觉上几乎没有差别。只有在极高的保护强度下，可能会出现轻微的视觉变化，但仍在可接受范围内。
+                        </div>
+                    </details>
+                    <details style="border-bottom: 1px solid var(--border);">
+                        <summary style="padding: 20px; background: var(--bg-light); cursor: pointer; font-weight: bold; color: var(--dark);">
+                            如何选择合适的加噪强度？
+                        </summary>
+                        <div style="padding: 20px; color: var(--text); line-height: 1.6;">
+                            建议根据使用场景选择：社交媒体分享推荐8/255；商业用途或高敏感场景选择16/255；需要最强保护时选择32/255。您可以先用较低强度测试效果，再根据需要调整。
+                        </div>
+                    </details>
+                    <details>
+                        <summary style="padding: 20px; background: var(--bg-light); cursor: pointer; font-weight: bold; color: var(--dark);">
+                            系统的安全性如何保证？
+                        </summary>
+                        <div style="padding: 20px; color: var(--text); line-height: 1.6;">
+                            所有图片处理都在安全的云端环境中进行，采用HTTPS加密传输。上传的图片仅用于处理，不会被存储或用于其他目的。处理完成后，服务器端文件会在24小时内自动删除。
+                        </div>
+                    </details>
+                </div>
+            </section>
+
+            <!-- 底部操作 -->
+            <section style="text-align: center; padding: 40px 0; border-top: 2px solid var(--border);">
+                <h3 style="font-size: 1.5rem; font-weight: bold; color: var(--dark); margin-bottom: 15px;">
+                    准备好保护您的隐私了吗？
+                </h3>
+                <p style="color: var(--text-secondary); margin-bottom: 25px;">
+                    立即开始使用ID防火墙，为您的人脸图像添加隐私保护
+                </p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="/main" class="btn-primary" style="font-size: 1.1rem; padding: 15px 30px;">
+                        <i class="fas fa-arrow-left"></i> 返回主页面
+                    </a>
+                    <a href="/" class="btn-primary" style="background: linear-gradient(135deg, var(--text), var(--text-secondary));">
+                        <i class="fas fa-home"></i> 返回首页
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 详情折叠动画
+        document.querySelectorAll('details').forEach(detail => {
+            detail.addEventListener('toggle', function() {
+                if (this.open) {
+                    this.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
